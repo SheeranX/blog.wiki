@@ -1,4 +1,4 @@
-## Nuxt+elementUi+vue-i18n 国际化
+## 1.Nuxt+elementUi+vue-i18n 国际化
 * 首页需要下载 对应版本的 vue-i18n 不同版本兼容性不同，使用方式也不同；具体可参看ele官方国际化说明，此处用的是8.x
 * plugin中配置 i8n.js，需要引入vue-i18n,element-ui/lib/locale 和 message(后续)，如下
 ````
