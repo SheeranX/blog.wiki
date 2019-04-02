@@ -87,5 +87,6 @@ plugins: [
  {{$t('index["factory"].title')}} 
 ````
 * 对于store的配置，可根据需求来，此处是根据浏览器判断的所以直接在登陆的时候通过navigator判断语言环境并设置语言了。
+* ps: 注意 navigator.language的浏览器兼容性
 ***
 以上--
