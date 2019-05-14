@@ -11,8 +11,7 @@ Docker 可以让开发者打包他们的应用程序及依赖包到一个轻量�
 <br>
 一, 安装docker ，过程网上一搜一大把，给上链接以window 为列 （[docker安装（win）](https://www.runoob.com/docker/windows-docker-install.html))；注：安装过程不会像教程中那么顺畅。
 <br>
-二, 使用docker， 在愉快的用Docker构建镜像之前，首先需要了解一下Dockerfile的知识，Dockerfile是由一系列命令和参数构成的脚本，这些命令应用于基础镜像并最终创建一个新的镜像.这里提供一个比较实用的Dockerfile教程(基于nuxt) [使用docker优雅的部署你的nuxtjs项目](https://segmentfault.com/a/1190000010396645)
-<br>
+二, 使用docker， 在愉快的用Docker构建镜像之前，首先需要了解一下Dockerfile的知识，Dockerfile是由一系列命令和参数构成的脚本，这些命令应用于基础镜像并最终创建一个新的镜像.这里提供一个比较实用的Dockerfile教程(基于nuxt) [使用docker优雅的部署你的nuxtjs项目](https://segmentfault.com/a/1190000010396645)  
 ````
 FROM node:8.2.1
 MAINTAINER stark.wang
@@ -29,8 +28,6 @@ RUN npm install
 RUN npm run build
 CMD ["npm", "start"]
 ````
-<br>
-<br>
 有了Dockerfile之后，将Dockerfile 放到项目目录下，然后就可以走上面的生成三连了。
 <br>
 <br>
