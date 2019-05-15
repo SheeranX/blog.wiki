@@ -2,7 +2,7 @@ Docker 可以让开发者打包他们的应用程序及依赖包到一个轻量�
   
 说的简单点，docker相当于一个虚拟机，它可以将你开发的应用程序，如web app 整体打包，打包内容包括运行环境（如：nodejs）和依赖（npm包）
     
-### Docker 在前端基操无非就生成镜像，保存镜像，跑镜像三种，指令如下
+**Docker 在前端基操无非就生成镜像，保存镜像，跑镜像三种，指令如下**
 ```
 1. docker build -t name:ver . (生成镜像)
 2. docker save -o name_ver.tar name:ver（保存镜像）
@@ -43,7 +43,8 @@ CMD ["npm", "start"]
   
 这里还是说一下使用过程中出现的问题。在build镜像的时候，因为项目中存在node-sass 和 sass-loader，也不知道是因为网的原因还是怎么的，总是走不通，于是把Dockerfile里面的npm install 和 npm build 换成了手动操作。也就是在跑之前，先得执行一下install和build ，当然依赖已经装了的话，只要build就ok了。  
   
-当然，save 镜像之前，首先还是要验证镜像是否可以使用，这就需要先run镜像，跑完之后，控制台会输出相应的地址和端口号。为确保镜像的端口不被占用需要( **docker ps -a** ）查看已创建的容器信息.如果正在运行 则 （**docker stop containerID**）。  
+当然，save 镜像之前，首先还是要验证镜像是否可以使用，这就需要先run镜像，跑完之后，控制台会输出相应的地址和端口号。为确保镜像的端口不被占用需要( **docker ps -a** ）查看已创建的容器信息.如果正在运行 则 （**docker stop containerID**）.运行之后，查看运行状态用   
+（**docker logs images**）   
   
 开发的时候肯定不会只创建一个镜像，这么多镜像的名字又不能全记下来，这个时候用（docker images）动动手指就能找到所有镜像。  
   
