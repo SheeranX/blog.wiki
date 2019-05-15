@@ -43,16 +43,16 @@ CMD ["npm", "start"]
   
 这里还是说一下使用过程中出现的问题。在build镜像的时候，因为项目中存在node-sass 和 sass-loader，也不知道是因为网的原因还是怎么的，总是走不通，于是把Dockerfile里面的npm install 和 npm build 换成了手动操作。也就是在跑之前，先得执行一下install和build ，当然依赖已经装了的话，只要build就ok了。  
   
-当然，save 镜像之前，首先还是要验证镜像是否可以使用，这就需要先run镜像，跑完之后，控制台会输出相应的地址和端口号。为确保镜像的端口不被占用需要( docker ps -a ）查看已创建的容器信息.如果正在运行 则 （docker stop containerID）。  
+当然，save 镜像之前，首先还是要验证镜像是否可以使用，这就需要先run镜像，跑完之后，控制台会输出相应的地址和端口号。为确保镜像的端口不被占用需要( **docker ps -a** ）查看已创建的容器信息.如果正在运行 则 （**docker stop containerID**）。  
   
 开发的时候肯定不会只创建一个镜像，这么多镜像的名字又不能全记下来，这个时候用（docker images）动动手指就能找到所有镜像。  
   
-那么镜像太多，硬盘不够放小电影了怎么办？ 删就完事了 （docker rmi imageID）, 一个一个删太麻烦？ 来个批量删除的  
-（docker rmi $(docker images -q) ）。  
+那么镜像太多，硬盘不够放小电影了怎么办？ 删就完事了 （**docker rmi imageID**）, 一个一个删太麻烦？ 来个批量删除的  
+（**docker rmi $(docker images -q**) ）。  
  执行命令了，但是正在运行不让删，又不想一个个删，那就批量删  
-（docker kill $(docker ps -a -q)）  
+（**docker kill $(docker ps -a -q)**）  
 以上介绍的是使用docker进行build，save ，run及相关辅助操作。接下来是发布到远程服务器。  
   
-我用的是mac， 所以打开终端,( scp imageName username@host address : target folder) , 此命令将刚save好文件上传到远程主机。    
-上传完之后，再开个终端，连接远程主机 （ssh username@host address） ，获得 root权限 sudo-i , 加载已生成的tar包，然后执行run.    
+我用的是mac， 所以打开终端,( **scp imageName username@host address : target folder**) , 此命令将刚save好文件上传到远程主机。    
+上传完之后，再开个终端，连接远程主机 （**ssh username@host address**） ，获得 root权限 sudo-i , 加载已生成的tar包，然后执行run.    
 浏览器输入访问地址+端口号，页面成功加载，收工喝咖啡☕️。
