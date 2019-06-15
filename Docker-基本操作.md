@@ -56,4 +56,86 @@ CMD ["npm", "start"]
   
 我用的是mac， 所以打开终端,( **scp imageName username@host address : target folder**) , 此命令将刚save好文件上传到远程主机。    
 上传完之后，再开个终端，连接远程主机 （**ssh username@host address**） ，获得 root权限 sudo-i , 加载已生成的tar包，然后执行run.    
-浏览器输入访问地址+端口号，页面成功加载，收工喝咖啡☕️。
+浏览器输入访问地址+端口号，页面成功加载，收工喝咖啡☕️。  
+------------------------------------------分割线-------------------------------------------------------  
+随着项目组后台从Spring boot 转 Spring Cloud，因为测试和线上的api地址不同，我们需要每次都打两个docker镜像，分别发布run两个镜像，这将消耗大量的时间，那么有什么办法可以解决呢？答案是肯定的。  
+首先，我们的项目拆分成了多个微服务，这就需要动态配置服务地址，之前的地址只有一个改起来方便，现在多了就会耗很多时间，人的青春这么宝贵，怎么可以浪费在这种没有意义的体力劳动上。于是在看了官方文档后，我使用** process.env.BASE_URL**来解决地址的问题，当然这里需要安装一个叫 **cross-env** 的插件，以下是 package.json 和 nuxt.config.js的配置
+````
+1. package.json:
+ "scripts": {
+    "dev": "cross-env BASE_URL=http://url-dev/ NODE_ENV=development nuxt",
+    "build": "cross-env BASE_URL=http://url-prod/ NODE_ENV=production nuxt build",
+    "start": "cross-env BASE_URL=http://url-prod/ NODE_ENV=production nuxt start",
+    "test": "cross-env BASE_URL=http://url-test/ NODE_ENV=production nuxt start",
+    "generate": "nuxt generate",
+    "lint": "eslint --ext .js,.vue --ignore-path .gitignore .",
+    "precommit": "npm run lint",
+    "storybook": "start-storybook -p 9001 -c .storybook"
+  }
+2. nuxt.config.js:
+  env: {
+    BASE_URL: process.env.BASE_URL
+  },
+  proxy: [
+    [
+      '/microuaa',
+      {
+        target: process.env.BASE_URL,
+        headers: {
+          Origin: process.env.BASE_URL,
+          Connection: 'keep-alive'
+        }
+      }
+    ],
+    [
+      '/microDamGateway',
+      {
+        target: process.env.BASE_URL,
+        headers: {
+          Origin: process.env.BASE_URL,
+          Connection: 'keep-alive'
+        },
+        pathRewrite: {'^/microDamGateway': '/'}
+      }
+    ],
+    [
+      '/microdamservice',
+      {
+        target: process.env.BASE_URL,
+        headers: {
+          Origin: process.env.BASE_URL,
+          Connection: 'keep-alive'
+        }
+      }
+    ],
+    [
+      '/dam-api',
+      {
+        target: process.env.BASE_URL,
+        headers: {
+          Origin: process.env.BASE_URL,
+          Connection: 'keep-alive'
+        }
+      }
+    ],
+    [
+      '/microdamcodeservice',
+      {
+        target: process.env.BASE_URL,
+        headers: {
+          Origin: process.env.BASE_URL,
+          Connection: 'keep-alive'
+        }
+      }
+    ],
+    `${process.env.BASE_URL}/files/**`
+  ]
+````
+做完以上配置后，已经完成了一大半任务了，那么要如何做到用两个指令就可以运行同一个docker呢，可以看到Dockfile里面有一个命令：  
+**CMD ["npm", "start"]**
+Dockerfile指令介绍里有个叫做ENTERYPOINT的东西，可以通过指令往里面传参，于是在Dockerfile里新增了以下两行代码：  
+````
+ENV PARAMS=""
+CMD ["npm $PARAMS"]
+````
+然后在打完镜像之后，输入 **docker run -d -p xx:xx name:ver -e PARAMS = 'start'**,意料之中结果发生了，镜像没跑成功，于是在面向百度编程了一波后，在后台大神的提醒下改成CMD ["sh","-c","npm $PARAMS"]， 再次输入run命令， 成了。至于为什么这么写才能跑，咱也不清楚，咱也没问明白，网上关于CMD指令的介绍，有提到 CMD [ "sh", "-c", "echo $HOME" ]，就套进去试了一下。以上～
