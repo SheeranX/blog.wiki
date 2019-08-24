@@ -29,5 +29,5 @@
 * Nuxt @auth组件好用的很，就是要考虑用户登入登出时的状态更新
 * Nuxt 如果使用服务端渲染的话，vuex会存在页面上，并且怎么刷新都不行。解决的话，一是使用 mode:'spa',二是给vuex加密。
 * vue 在组件使用props传值的时候，如果在父组件改变props，props并不一定能响应成功。
-  1. 对象如果暴力赋值：this.obj = this.obj1;得改成 this.obj.name = this.obj1.name
+  1. 对象如果暴力赋值：this.obj = this.obj1;是不会相应的，得改成 this.obj.name = this.obj1.name
   2. 基本类型如 boolean 如果使用 this.flag = !this.flag 也不能成功，真搞笑啊，得换成 this.flag = false;
