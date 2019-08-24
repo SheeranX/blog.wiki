@@ -28,3 +28,6 @@
 * Nuxt 在用户退出系统的时候刷新一下页面，或者清空vuex，否则，如果有些时候会因为在开发过程中，无脑使用vuex,而导致串号问题。别问我是怎么知道的：）。
 * Nuxt @auth组件好用的很，就是要考虑用户登入登出时的状态更新
 * Nuxt 如果使用服务端渲染的话，vuex会存在页面上，并且怎么刷新都不行。解决的话，一是使用 mode:'spa',二是给vuex加密。
+* vue 在组件使用props传值的时候，如果在父组件改变props，props并不一定能响应成功。
+  1. 对象如果暴力赋值：this.obj = this.obj1;得改成 this.obj.name = this.obj1.name
+  2. 基本类型如 boolean 如果使用 this.flag = !this.flag 也不能成功，真搞笑啊，得换成 this.flag = false;
