@@ -1,4 +1,4 @@
-### 比较两个简单数组是否相等 如： let a = [1,2,3], b = [3, 2, 1];  
+1. 比较两个简单数组是否相等 如： let a = [1,2,3], b = [3, 2, 1];  
 ````
 function arraysEqual(a, b) {
   if (a === b) return true;
