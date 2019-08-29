@@ -31,3 +31,4 @@
 * vue 在组件使用props传值的时候，如果在父组件改变props，props并不一定能响应成功。
   1. 对象如果暴力赋值：this.obj = this.obj1;是不会相应的，得改成 this.obj.name = this.obj1.name
   2. 基本类型如 boolean 如果使用 this.flag = !this.flag 也不能成功，真搞笑啊，得换成 this.flag = false;
+  3. 如果自组件内有对应props的监听，且该props依旧是object。当父组件的值发生变化时，如果要让自组件能监听到，则props需要用computed做转换，或者 :example = '{...obj}'
