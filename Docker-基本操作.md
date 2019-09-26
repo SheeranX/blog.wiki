@@ -138,4 +138,13 @@ Dockerfile指令介绍里有个叫做ENTERYPOINT的东西，可以通过指令�
 ENV PARAMS=""
 CMD ["npm $PARAMS"]
 ````
-然后在打完镜像之后，输入 **docker run -d -p xx:xx name:ver -e PARAMS = 'start'**,意料之中结果发生了，镜像没跑成功，于是在面向百度编程了一波后，在后台大神的提醒下改成CMD ["sh","-c","npm $PARAMS"]， 再次输入run命令， 成了。至于为什么这么写才能跑，咱也不清楚，咱也没问明白，网上关于CMD指令的介绍，有提到 CMD [ "sh", "-c", "echo $HOME" ]，就套进去试了一下。以上～
+然后在打完镜像之后，输入 **docker run -d -p xx:xx name:ver -e PARAMS = 'start'**,意料之中结果发生了，镜像没跑成功，于是在面向百度编程了一波后，在后台大神的提醒下改成CMD ["sh","-c","npm $PARAMS"]， 再次输入run命令， 成了。至于为什么这么写才能跑，咱也不清楚，咱也没问明白，网上关于CMD指令的介绍，有提到 CMD [ "sh", "-c", "echo $HOME" ]，就套进去试了一下。到此一个完整的docker使用过程就写完了，你以为这样就真的结束了？ No! 如果服务器宕机了，重启了，你又回老家结婚了怎么办？难不成还要远程一下？万能的docker还提供了对镜像的重启设置。如下：  
+````
+对镜像重启设置：docker restart imageid
+
+在运行docker容器时可以加如下参数来保证每次docker服务重启后容器也自动重启：
+docker run ****** --restart=always
+
+如果已经启动了则可以使用如下命令：
+docker update --restart=always <CONTAINER ID>
+````
